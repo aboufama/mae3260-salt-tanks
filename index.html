@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the Salt Stops | MAE 3260 Final Group Work</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;max-width:820px;margin:0 auto;padding:32px 20px 64px;line-height:1.55;color:#1a1a1a}
+h1{font-size:1.9rem;margin-bottom:.2rem} h2{margin-top:2.2rem;font-size:1.25rem;border-bottom:1px solid #ddd;padding-bottom:.3rem}
+.sub{color:#555;margin-top:0} img{max-width:100%;height:auto;display:block;margin:12px auto 4px} figcaption{font-size:.88rem;color:#444;text-align:center;margin-bottom:18px}
+figure{margin:0} table{border-collapse:collapse;margin:12px 0;font-size:.95rem} td,th{border:1px solid #ccc;padding:5px 10px;text-align:left} th{background:#f2f2f2}
+a{color:#0072bd} .links a{display:inline-block;margin-right:18px;font-weight:600}
+</style></head><body>
+<h1>After the Salt Stops</h1>
+<p class="sub">MAE 3260 Final Group Work, Fall 2026 &middot; Andre Boufama (ab3233) &middot; Salt transport through two mixing tanks in series</p>
+<p class="links"><a href="MAE3260_Report_ab3233.pdf">Full report (PDF)</a><a href="salt_tanks.m">MATLAB script</a></p>
+<h2>Question</h2>
+<p>Can the salt concentration leaving a mixing plant keep rising after the inlet switches back to fresh water? I compared two 10 L tanks in series with one 20 L tank. Both layouts started with fresh water, used a constant flow of 2 L/min, and received the same five-minute pulse of 1 g/L salt water.</p>
+<h2>Result</h2>
+<p>Yes, but only when the storage is split. With one tank the outlet peaked at 0.393 g/L at the moment the pulse ended. With two tanks the outlet read 0.264 g/L when the pulse ended and kept rising for another 2.91 min to a peak of 0.353 g/L, because the first tank was still saltier than the second.</p>
+<figure><img src="figures/fig2_pulse_response.png" alt="Inlet pulse and outlet concentration of both layouts"><figcaption>Inlet pulse and the outlet concentration of each layout, with each outlet peak labeled.</figcaption></figure>
+<table><tr><th>Quantity</th><th>Two 10 L tanks</th><th>One 20 L tank</th></tr>
+<tr><td>Outlet when the pulse ends (t = 5 min)</td><td>0.264 g/L</td><td>0.393 g/L</td></tr>
+<tr><td>Peak outlet concentration</td><td>0.353 g/L</td><td>0.393 g/L</td></tr>
+<tr><td>Time of peak</td><td>7.91 min</td><td>5.00 min</td></tr>
+<tr><td>Peak delay after the pulse ends</td><td>2.91 min</td><td>0 min</td></tr></table>
+<h2>Model</h2>
+<p>Each tank is a salt balance with perfect mixing and constant volume, giving first-order transfer functions with time constants of 5 min (each 10 L tank) and 10 min (the 20 L tank). The two-tank layout is two first-order blocks in series.</p>
+<figure><img src="figures/fig1_schematic.png" alt="Tank layouts and block diagrams"><figcaption>The two layouts compared, each with its block diagram.</figcaption></figure>
+<figure><img src="figures/fig3_two_tank_states.png" alt="Tank 1 and tank 2 concentrations"><figcaption>The outlet peaks where the two tank concentrations cross.</figcaption></figure>
+<h2>Checks</h2>
+<figure><img src="figures/fig4_salt_balance.png" alt="Salt balance"><figcaption>Stored plus discharged salt equals the 10 g introduced at every time.</figcaption></figure>
+<figure><img src="figures/fig5_step_superposition.png" alt="Step responses and superposition"><figcaption>Step responses, and the pulse response built from two step responses.</figcaption></figure>
+<h2>Frequency response and extensions</h2>
+<figure><img src="figures/fig6_bode.png" alt="Bode plots"><figcaption>Bode plots of both transfer functions.</figcaption></figure>
+<figure><img src="figures/fig7_pulse_duration.png" alt="Effect of pulse duration"><figcaption>Peak concentration and peak delay as the pulse duration changes.</figcaption></figure>
+<figure><img src="figures/fig8_n_tanks.png" alt="N tanks in series"><figcaption>The same pulse through N equal tanks in series with 20 L total volume.</figcaption></figure>
+<h2>MAE 3260 concepts used</h2>
+<ul><li>ODE models from a conservation law</li><li>Transfer functions and block diagrams</li><li>State-space model</li><li>Step and pulse response, superposition</li><li>Bode plots and steady-state gain</li><li>MATLAB simulation with a conservation check</li></ul>
+</body></html>
